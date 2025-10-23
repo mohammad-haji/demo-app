@@ -1,0 +1,53 @@
+<div>
+  <div style="display: flex;align-items: center;justify-content: space-between;">
+    <div class="title-container">
+      <button matTooltip="Back To List" matIconButton (click)="onBackClick()">
+        <mat-icon svgIcon="back"></mat-icon>
+      </button>
+      <h4 class="title"> Add New Post</h4>
+    </div>
+  </div>
+  <mat-card class="card">
+    <h2>Add New Post</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" placeholder="Enter post title" />
+        <mat-error *ngIf="title.hasError('required')">Title is required.</mat-error>
+        <mat-error *ngIf="title.hasError('minlength')">Minimum 3 characters required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label>Content</mat-label>
+        <textarea matInput formControlName="content" rows="5" placeholder="Write your content here"></textarea>
+        <mat-error *ngIf="content.hasError('required')">Content is required.</mat-error>
+        <mat-error *ngIf="content.hasError('minlength')">Minimum 10 characters required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label>Author</mat-label>
+        <input matInput formControlName="author" placeholder="Author name" />
+        <mat-error *ngIf="author.hasError('required')">Author is required.</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field">
+        <mat-label>Created At</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="createdAt" placeholder="Select date" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="createdAt.hasError('required')">Date is required.</mat-error>
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">Submit</button>
+        <button mat-stroked-button color="warn" type="button" (click)="reset()">Reset</button>
+      </div>
+    </form>
+
+    <div class="debug">
+      <h3>Form Value (Debug)</h3>
+      <pre>{{ form.value | json }}</pre>
+    </div>
+  </mat-card>
+</div>

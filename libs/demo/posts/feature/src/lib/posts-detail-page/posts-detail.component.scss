@@ -1,0 +1,39 @@
+@import '../../../../../../../styles/breakpoints';
+
+.post-detail-container {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  .detail-list {
+    border: 1px solid #c7c7c7;
+    border-radius: 10px;
+    padding: 5px;
+    height: fit-content;
+    width: 500px;
+
+    ::ng-deep.mat-mdc-list-item {
+      strong {
+        font-size: 16px;
+      }
+      span {
+        font-size: 13px !important;
+      }
+    }
+    @include respond-to(md) {
+      width: 300px;
+      margin-bottom: 5px;
+    }
+  }
+  @include respond-to(md) {
+    flex-direction: column;
+  }
+  .comments {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    @include respond-to(md) {
+      max-height: auto;
+      overflow: visible;
+    }
+  }
+}

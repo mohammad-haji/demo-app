@@ -1,0 +1,32 @@
+@if(state(); as postState){
+  @if (postState.loading) {
+    <p>Loading posts...</p>
+  } @else if(postState.error){
+    <p class="error">Error: {{ postState.error }}</p>
+  } @else {
+    <div>
+      <div style="display: flex;align-items: center;justify-content: space-between;">
+        <div class="title-container">
+          <button matIconButton>
+            <mat-icon svgIcon="home"></mat-icon>
+          </button>
+          <h4 class="title"> Posts List</h4>
+        </div>
+        <button matTooltip="Add New Post" matIconButton (click)="onAddClick()" style="margin-right: 30px;">
+          <mat-icon svgIcon="add"></mat-icon>
+        </button>
+      </div>
+      <lib-data-table
+        [data]="postState.posts"
+        [displayedColumns]="postState.displayColumns"
+        [length]="postState.totalItems"
+        [pageIndex]="postState.meta.pageIndex"
+        [pageSize]="postState.meta.pageSize"
+        [sortField]="postState.meta.sortField || ''"
+        [sortDirection]="postState.meta.sortDirection || ''"
+        (rowSelected)="onRowClick($event)"
+        (tableChanged)="onTableChanged($event)">
+      </lib-data-table>
+    </div>
+  }
+}
